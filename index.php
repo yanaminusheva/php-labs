@@ -13,6 +13,18 @@ $leftMenu = [
     ['link' => 'Калькулятор', 'href' => 'calc.php']
 ];
 
+function drawMenu($menu, $vertical = true) {
+    $style = '';
+    if (!$vertical) {
+        $style = " style='display: inline; margin-right: 15px;'";
+    }
+    echo "<ul>";
+    foreach ($menu as $item) {
+        echo "<li$style><a href='{$item['href']}'>{$item['link']}</a></li>";
+    }
+    echo "</ul>";
+}
+
 $hour = (int) strftime('%H');
 $welcome = '';
 
@@ -75,11 +87,7 @@ if ($hour >= 0 && $hour < 6) {
     <h2>Навигация по сайту</h2>
     <!-- Меню -->
     <?php
-    echo "<ul>";
-    foreach ($leftMenu as $item) {
-      echo "<li><a href='{$item['href']}'>{$item['link']}</a></li>";
-    }
-    echo "</ul>";
+    drawMenu($leftMenu);
     ?>
     <!-- Меню -->
     <!-- Навигация -->
